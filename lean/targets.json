@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00E-PathAndCycleCountsInSharpnessGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db",
+      "source": {
+        "revision": "700fe44333ee002f67b60cf019b48227ef2f0268",
+        "path": "README.md",
+        "sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 3, page 7, paragraph beginning In both graphs",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $k\\ge 2$, take the complete bipartite graph $K_{k,2k+1}$ with smaller part $A$, or the graph obtained by adding an edge between two vertices of $A$. In either graph, any simple path using $r$ vertices of $A$ contains at most $2r+1$ vertices in total. Any simple cycle using $r$ vertices of $A$ contains at most $2r$ vertices in total.",
+          "title": "Path and cycle counts in the sharpness graphs",
+          "value": "The target records the two predecessor bounds before specializing to longest paths and cycles."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$。取完全二部图 $K_{k,2k+1}$，记其较小部分为 $A$，也可在 $A$ 的两个顶点之间加一条边。在任一图中，若简单路经过 $A$ 中的 $r$ 个顶点，则它经过的顶点总数至多为 $2r+1$。若简单圈经过 $A$ 中的 $r$ 个顶点，则它经过的顶点总数至多为 $2r$。",
+          "title": "界可达图中路与圈的顶点数上界",
+          "value": "Lean 命题保留证明中针对任意路和圈的两个界。"
+        }
+      }
+    }
+  }
 }
