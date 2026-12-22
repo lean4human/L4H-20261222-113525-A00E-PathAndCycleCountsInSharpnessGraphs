@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a path using $r$ vertices of $A$ has at most $2r+1$ vertices in total, and a cycle using $r$ vertices of $A$ has at most $2r$.",
+      "id": "source-claim",
+      "lean_fragment": "    (∀ (u v : Fin k ⊕ Fin (2 * k + 1)) (P : G.Walk u v),\n      P.IsPath →\n      P.support.toFinset.card ≤ 2 * (P.support.toFinset ∩ ZhanLongest.smallPart k).card + 1) ∧\n    (∀ (v : Fin k ⊕ Fin (2 * k + 1)) (C : G.Walk v v),\n      C.IsCycle →\n      C.support.toFinset.card ≤ 2 * (C.support.toFinset ∩ ZhanLongest.smallPart k).card)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-700fe44333ee002f67b60cf019b48227ef2f0268",
+  "reading": {
+    "en": {
+      "contribution": "The target records the two predecessor bounds before specializing to longest paths and cycles.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "How many vertices can a path or cycle use for a given small-part count?",
+      "statement": "For $k\\ge 2$, take the complete bipartite graph $K_{k,2k+1}$ with smaller part $A$, or the graph obtained by adding an edge between two vertices of $A$. In either graph, any simple path using $r$ vertices of $A$ contains at most $2r+1$ vertices in total. Any simple cycle using $r$ vertices of $A$ contains at most $2r$ vertices in total.",
+      "title": "Path and cycle counts in the sharpness graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留证明中针对任意路和圈的两个界。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "当较小部分的顶点数固定时，路或圈最多经过多少顶点？",
+      "statement": "设 $k\\ge 2$。取完全二部图 $K_{k,2k+1}$，记其较小部分为 $A$，也可在 $A$ 的两个顶点之间加一条边。在任一图中，若简单路经过 $A$ 中的 $r$ 个顶点，则它经过的顶点总数至多为 $2r+1$。若简单圈经过 $A$ 中的 $r$ 个顶点，则它经过的顶点总数至多为 $2r$。",
+      "title": "界可达图中路与圈的顶点数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00E-PathAndCycleCountsInSharpnessGraphs",
+  "review_scope": {
+    "boundary_cases": "A one-vertex path in the larger part attains the path bound with zero smaller-part vertices.",
+    "correspondence": {
+      "conclusion": "The target gives both bounds for arbitrary simple paths and arbitrary simple cycles.",
+      "correspondence": "The support finset counts the start of a closed cycle once and includes every vertex of a path.",
+      "definitions": "The sum type records the two vertex parts and the intersection with the small part defines the parameter in each bound.",
+      "hypotheses": "The small part has the specified parameter at least two and the added edge, when present, stays in that part.",
+      "reviewer": "site-review-jWdeRNt8dMexvRWVLrddm_QMjCUlpRoU0mFj07PF1Zg",
+      "scope": "The statement includes nonmaximal paths and cycles in both graphs.",
+      "source_statement": "Each path has at most twice its small-part count plus one vertices. Each cycle has at most twice its small-part count vertices."
+    },
+    "dependencies": "Simple graph walks, support finsets and the definition of the two sharpness graphs.",
+    "domains": "Both sharpness graph constructions at every parameter at least two, and all their simple paths and cycles.",
+    "nonvacuity": "At parameter two a path through both smaller-part vertices and a four-cycle give the bounds as equalities.",
+    "preparer": "site-publication-700fe44333ee002f67b60cf019b48227ef2f0268",
+    "reviewer": "site-review-jWdeRNt8dMexvRWVLrddm_QMjCUlpRoU0mFj07PF1Zg",
+    "source_sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
+    "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 3, page 7, paragraph beginning In both graphs",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "700fe44333ee002f67b60cf019b48227ef2f0268",
+    "sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d"
+  },
+  "source_digest": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
+  "sources": {
+    "README.md": {
+      "sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Operations\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\n\ndef ZhanLongest.sharpGraph (k : ℕ) (hk : 2 ≤ k) (added : Bool) :\n    SimpleGraph (Fin k ⊕ Fin (2 * k + 1)) :=\n  let underlying := completeBipartiteGraph (Fin k) (Fin (2 * k + 1))\n  if added then\n    underlying ⊔ SimpleGraph.edge (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨1, by omega⟩)\n  else underlying\n\ndef ZhanLongest.smallPart (k : ℕ) : Finset (Fin k ⊕ Fin (2 * k + 1)) :=\n  Finset.univ.image Sum.inl\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (hk : 2 ≤ k) (added : Bool),\n    let G := ZhanLongest.sharpGraph k hk added\n    (∀ (u v : Fin k ⊕ Fin (2 * k + 1)) (P : G.Walk u v),\n      P.IsPath →\n      P.support.toFinset.card ≤ 2 * (P.support.toFinset ∩ ZhanLongest.smallPart k).card + 1) ∧\n    (∀ (v : Fin k ⊕ Fin (2 * k + 1)) (C : G.Walk v v),\n      C.IsCycle →\n      C.support.toFinset.card ≤ 2 * (C.support.toFinset ∩ ZhanLongest.smallPart k).card)\n",
+    "state": "preparing",
+    "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db"
+  },
+  "target_id": "proposition"
+}
