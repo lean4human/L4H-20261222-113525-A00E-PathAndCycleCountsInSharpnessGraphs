@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db",
-      "source": {
-        "revision": "700fe44333ee002f67b60cf019b48227ef2f0268",
-        "path": "README.md",
-        "sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 3, page 7, paragraph beginning In both graphs",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\ge 2$, take the complete bipartite graph $K_{k,2k+1}$ with smaller part $A$, or the graph obtained by adding an edge between two vertices of $A$. In either graph, any simple path using $r$ vertices of $A$ contains at most $2r+1$ vertices in total. Any simple cycle using $r$ vertices of $A$ contains at most $2r$ vertices in total.",
@@ -35,7 +23,43 @@
           "title": "界可达图中路与圈的顶点数上界",
           "value": "Lean 命题保留证明中针对任意路和圈的两个界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A one-vertex path in the larger part attains the path bound with zero smaller-part vertices.",
+        "correspondence": {
+          "conclusion": "The target gives both bounds for arbitrary simple paths and arbitrary simple cycles.",
+          "correspondence": "The support finset counts the start of a closed cycle once and includes every vertex of a path.",
+          "definitions": "The sum type records the two vertex parts and the intersection with the small part defines the parameter in each bound.",
+          "hypotheses": "The small part has the specified parameter at least two and the added edge, when present, stays in that part.",
+          "reviewer": "site-review-jWdeRNt8dMexvRWVLrddm_QMjCUlpRoU0mFj07PF1Zg",
+          "scope": "The statement includes nonmaximal paths and cycles in both graphs.",
+          "source_statement": "Each path has at most twice its small-part count plus one vertices. Each cycle has at most twice its small-part count vertices."
+        },
+        "dependencies": "Simple graph walks, support finsets and the definition of the two sharpness graphs.",
+        "domains": "Both sharpness graph constructions at every parameter at least two, and all their simple paths and cycles.",
+        "evidence": {
+          "audit_sha256": "00c98f1dbe297f8b60a6d4820f694baf71f98e9ddba08ab18105483e769dad28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c6120324e4dd7e617f030ac11d3e294605e24b67e22b25ed304f76a75b6fd95"
+        },
+        "nonvacuity": "At parameter two a path through both smaller-part vertices and a four-cycle give the bounds as equalities.",
+        "preparer": "site-publication-700fe44333ee002f67b60cf019b48227ef2f0268",
+        "reviewer": "site-review-jWdeRNt8dMexvRWVLrddm_QMjCUlpRoU0mFj07PF1Zg",
+        "source_sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
+        "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 3, page 7, paragraph beginning In both graphs",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "700fe44333ee002f67b60cf019b48227ef2f0268",
+        "sha256": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d"
+      },
+      "state": "ready",
+      "target_digest": "ddc6a58792472291628836e68230f0d31122f040dd72af62fdfd4f78b53aa0db"
     }
   }
 }
