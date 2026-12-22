@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With zero small vertices a one-vertex path in the large part attains equality.",
+      "clause": "source-claim",
+      "conclusion": "For r small-part vertices the path support has at most twice r plus one elements, the cycle support at most twice r.",
+      "definitions": "The small part is the image of the left injection. The support set counts distinct vertices.",
+      "dependencies": "Distinct large vertices have distinct small predecessors except possibly the initial path vertex.",
+      "hypotheses": "The only optional extra edge joins distinct left vertices zero and one. The large part remains independent.",
+      "nonvacuity": "At k equal to two both graphs contain a four-cycle with two small vertices.",
+      "quantifiers": "All k at least two, both graph choices and arbitrary simple paths and cycles are covered.",
+      "scope_and_credit": "The proof in Section 3 on page seven precedes the specialization to extremizers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c6120324e4dd7e617f030ac11d3e294605e24b67e22b25ed304f76a75b6fd95",
+  "repository": "lean4human/L4H-20261222-113525-A00E-PathAndCycleCountsInSharpnessGraphs",
+  "reviewer_operation": "site-review-jWdeRNt8dMexvRWVLrddm_QMjCUlpRoU0mFj07PF1Zg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All k at least two, both graph choices and arbitrary simple paths and cycles are covered. The small part is the image of the left injection. The support set counts distinct vertices. The only optional extra edge joins distinct left vertices zero and one. The large part remains independent. For r small-part vertices the path support has at most twice r plus one elements, the cycle support at most twice r.",
+  "source_digest": "557e604606ba0e61f8863875fdc841862e4db946884db2b23cd28c428efea68d",
+  "target_id": "proposition"
+}
